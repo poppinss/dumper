@@ -56,7 +56,7 @@ export function tokenizeObject(
   /**
    * Grab metadata of the object.
    */
-  const name = config.constructorName ?? Object.getPrototypeOf(value)?.constructor.name ?? null
+  const name = config.constructorName ?? Object.getPrototypeOf(value)?.constructor?.name ?? null
 
   /**
    * Do not inspect children when constructor of the
