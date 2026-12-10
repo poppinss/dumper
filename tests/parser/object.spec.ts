@@ -918,6 +918,42 @@ test.group('Parser | Object', () => {
     `)
   })
 
+  test('parse object whose prototype has no constructor', ({ expect }) => {
+    const parser = new Parser()
+
+    const user = Object.create(Object.create(null))
+    user.name = 'virk'
+    parser.parse(user)
+
+    expect(parser.flush()).toMatchInlineSnapshot(`
+      [
+        {
+          "constructorName": null,
+          "type": "object-start",
+        },
+        {
+          "isSymbol": false,
+          "isWritable": true,
+          "type": "object-key",
+          "value": "name",
+        },
+        {
+          "type": "object-value-start",
+        },
+        {
+          "type": "string",
+          "value": "'virk'",
+        },
+        {
+          "type": "object-value-end",
+        },
+        {
+          "type": "object-end",
+        },
+      ]
+    `)
+  })
+
   test('tokenize URL instance', ({ expect }) => {
     const parser = new Parser()
     parser.parse(new URL('foo', 'https://bar.com'))
