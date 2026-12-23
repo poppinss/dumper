@@ -277,7 +277,10 @@ export const tokenizers: Partial<Record<TypeName, Tokenizer>> = {
     parser.collect({ type: 'bigInt', value: `${value.toString()}n` })
   },
   Date: (value: Date, parser) => {
-    parser.collect({ type: 'date', value: value.toISOString() })
+    parser.collect({
+      type: 'date',
+      value: Number.isNaN(value.getTime()) ? 'Invalid Date' : value.toISOString(),
+    })
   },
   RegExp: (value: RegExp, parser) => {
     parser.collect({ type: 'regexp', value: String(value) })
