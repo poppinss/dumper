@@ -55,7 +55,6 @@
   },
   "dependencies": {
     "@poppinss/colors": "^4.1.5",
-    "@sindresorhus/is": "^7.1.1",
     "supports-color": "^10.2.2"
   },
   "homepage": "https://github.com/poppinss/dumper#readme",
