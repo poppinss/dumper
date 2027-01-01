@@ -8,7 +8,7 @@
  */
 
 import { inspect } from 'node:util'
-import is, { type TypeName } from '@sindresorhus/is'
+import { isClassFunction, type TypeName } from '../guards.js'
 
 import { type Parser } from '../parser.js'
 import type { Tokenizer } from '../types.js'
@@ -166,7 +166,7 @@ export const tokenizers: Partial<Record<TypeName, Tokenizer>> = {
       return tokenizers.AsyncFunction!(value, parser)
     }
 
-    const isClass = is.class(value)
+    const isClass = isClassFunction(value)
     parser.collect({
       type: 'function',
       isClass,

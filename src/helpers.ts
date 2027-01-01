@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-import is from '@sindresorhus/is'
+import { isPlainObject } from './guards.js'
 import type { Parser } from './parser.js'
 
 const ObjectPrototype = Object.prototype
@@ -157,7 +157,7 @@ export function tokenizeObject(
     tokenizePrototype(value, parser, {
       membersToIgnore: ObjectPrototypeKeys,
     })
-  } else if (config.inspectObjectPrototype === 'unless-plain-object' && !is.plainObject(value)) {
+  } else if (config.inspectObjectPrototype === 'unless-plain-object' && !isPlainObject(value)) {
     tokenizePrototype(value, parser, {
       membersToIgnore: ObjectPrototypeKeys,
       prototypeToIgnore: ObjectPrototype,

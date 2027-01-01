@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-import is, { type TypeName } from '@sindresorhus/is'
+import { detectTypeName, type TypeName } from './guards.js'
 import { tokenizers } from './tokenizers/main.js'
 import type { ParserConfig, Token } from './types.js'
 
@@ -91,7 +91,7 @@ export class Parser {
    * tokens.
    */
   parse(value: unknown) {
-    const typeName = this.#normalizeTypeName(is.detect(value), value)
+    const typeName = this.#normalizeTypeName(detectTypeName(value), value)
     const tokenizer = tokenizers[typeName]
     if (tokenizer) {
       tokenizer(value, this)

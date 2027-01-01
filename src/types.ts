@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-import type { TypeName } from '@sindresorhus/is'
+import type { TypeName } from './guards.js'
 import type { Parser } from './parser.js'
 
 /**
